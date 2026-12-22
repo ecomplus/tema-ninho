@@ -36,6 +36,31 @@
       "title": "Em que fase está seu bebê?"
     },
     {
+      "type": "c:beneficios",
+      "items": [
+        {
+          "title": "Lista de presentes",
+          "subtitle": "Quem dá escolhe daqui",
+          "icon": "gift"
+        },
+        {
+          "title": "Selo de segurança",
+          "subtitle": "No anúncio",
+          "icon": "shield-check"
+        },
+        {
+          "title": "{parcelas} sem juros",
+          "subtitle": "Ou {pix} no Pix",
+          "icon": "card"
+        },
+        {
+          "title": "Frete grátis",
+          "subtitle": "Acima de {frete}",
+          "icon": "delivery"
+        }
+      ]
+    },
+    {
       "type": "product-shelf",
       "collectionIdAndInfo": "6a7bca4c1b2a366caaeb32da:categories:Enxoval e quarto:/enxoval-e-quarto",
       "sort": "-sales",
@@ -44,6 +69,42 @@
       "isShuffle": false,
       "limit": 12,
       "page": 1
+    },
+    {
+      "type": "c:categorias",
+      "title": "Por parte do dia",
+      "items": [
+        {
+          "title": "Hora de dormir",
+          "subtitle": "Berço e manta",
+          "href": "/enxoval-e-quarto?f%5Cspecifications.tipo.value=berco",
+          "icon": "berco"
+        },
+        {
+          "title": "Quarto",
+          "subtitle": "Móbile, cortina e cesto",
+          "href": "/enxoval-e-quarto?f%5Cspecifications.tipo.value=decoracao",
+          "icon": "decoracao"
+        },
+        {
+          "title": "Hora do banho",
+          "subtitle": "Toalha e banheira",
+          "href": "/enxoval-e-quarto?f%5Cspecifications.tipo.value=banho",
+          "icon": "banho"
+        },
+        {
+          "title": "Hora de sair",
+          "subtitle": "Carrinho e bolsa",
+          "href": "/passeio-e-alimentacao?f%5Cspecifications.tipo.value=passeio",
+          "icon": "passeio"
+        },
+        {
+          "title": "Hora de comer",
+          "subtitle": "Cadeira e mamadeira",
+          "href": "/passeio-e-alimentacao?f%5Cspecifications.tipo.value=alimentacao",
+          "icon": "alimentacao"
+        }
+      ]
     },
     {
       "type": "banners-grid",
