@@ -31,7 +31,27 @@
       ],
       "random": 0
     },
-    "isAlphabeticalSortSubmenu": true
+    "isAlphabeticalSortSubmenu": true,
+    "custom": {
+      "atalhos": [
+        {
+          "title": "Recém-nascido",
+          "href": "/s?f%5Cspecifications.fase.value=0%20a%203%20meses"
+        },
+        {
+          "title": "Papinha",
+          "href": "/passeio-e-alimentacao?f%5Cspecifications.tipo.value=alimentacao"
+        },
+        {
+          "title": "Passeio",
+          "href": "/passeio-e-alimentacao?f%5Cspecifications.tipo.value=passeio"
+        },
+        {
+          "title": "Compre por fase",
+          "href": "/p/fases"
+        }
+      ]
+    }
   },
   "footer": {
     "categoriesList": {

@@ -31,6 +31,12 @@ import { genTailwindConfig } from '@cloudcommerce/storefront/config/storefront.t
  */
 const themeOptions = {
   generalIconSets: [iSolar],
+  /*
+   * O pacote apelida `i-close` para `x-mark`, nome do heroicons. No conjunto
+   * deste tema ele se chama `close-linear`: sem o apelido o botão de fechar do menu,
+   * da busca e do carrinho sai vazio, e o build só avisa no meio do log.
+   */
+  iconAliases: { close: 'close-linear' },
   baseColor: {
     50: '#fdfbf7',
     100: '#f7f2ea',
