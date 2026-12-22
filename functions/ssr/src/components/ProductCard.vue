@@ -10,8 +10,9 @@
   Deixá-la SOBRE a foto e não abaixo do nome é proposital: ela precisa ser
   legível na varredura da vitrine, antes da leitura do título.
 
-  ATENÇÃO: a fase aqui é ESTÁTICA. Ligar de verdade depende de ela estar
-  cadastrada como especificação de produto. Consta no README.
+  A fase vem de `specifications.fase` — a mesma chave que a `FaseSection` usa
+  para filtrar. Produto sem fase cadastrada fica sem etiqueta: idade errada em
+  produto de bebê é problema de segurança, não de layout.
 
   ── FORMA ────────────────────────────────────────────────────────────────
   Raio grande, sem borda, sombra suave — o oposto do canto reto da Bitola e da
@@ -39,8 +40,11 @@
           />
           <div v-else class="aspect-square w-full bg-base-100" />
 
-          <span class="absolute left-2 top-2 z-20 bg-white/90 ui-fase">
-            0 a 3 meses
+          <span
+            v-if="fase"
+            class="absolute left-2 top-2 z-20 bg-white/90 ui-fase"
+          >
+            {{ fase }}
           </span>
           <span
             v-if="discountPercentage"
@@ -79,9 +83,10 @@
       <div v-if="isActive && !hasVariations" class="flex gap-1.5 px-1 pb-1 pt-3">
         <button
           class=":uno: grow ui-btn-sm ui-btn-primary"
+          :aria-label="`${$t.i19addToCart}: ${title}`"
           @click.stop.prevent="loadToCart(1)"
         >
-          {{ $t.i19addToCart }}
+          Adicionar
         </button>
         <a
           :href="`/p/lista-de-presentes?sku=${encodeURIComponent(product.sku || '')}`"
@@ -107,6 +112,7 @@ import {
   type Props as UseProductCardProps,
   useProductCard,
 } from '@@sf/composables/use-product-card';
+import { textoSpec, useSpecs } from '~/lib/specs';
 import Prices from '~/components/Prices.vue';
 
 export type Props = UseProductCardProps & {
@@ -128,4 +134,7 @@ const {
   isFailedToCart,
 } = useProductCard(props as UseProductCardProps);
 const card = ref<HTMLElement | null>(null);
+
+const specs = useSpecs(product);
+const fase = computed(() => textoSpec(specs.value, 'fase'));
 </script>
