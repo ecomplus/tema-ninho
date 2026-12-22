@@ -59,24 +59,22 @@ claro. O verde-sálvia dá contorno à foto; a terracota fica só para a ação.
 O fundo é creme e não branco porque berçário fotografado em luz natural puxa
 amarelo, e um fundo frio ao lado disso deixa a foto encardida.
 
-## ⚠️ O que é estático
+## De onde vêm os dados
 
-| O quê | Onde | Como ligar |
-|---|---|---|
-| "0 a 3 meses" no card | `ProductCard.vue` | `specifications.fase` no produto |
-| Fases da faixa | `FaseSection.astro` | Vira filtro por spec em vez de busca por texto |
-| `/p/lista-de-presentes` | `ProductCard.vue` | Extra-page ainda **não criada** — ver pendências |
-
-Hoje a fase vira **termo de busca** (`/s?q=`). A própria seção diz isso ao
-visitante numa nota de rodapé. **Manter** enquanto o catálogo de demo não tiver
-a especificação cadastrada.
+- **A especificação vem do cadastro.** Card, ficha do produto e filtros leem
+  `product.specifications` por `src/lib/specs.ts` (fase, material, medida). Produto sem a chave
+  simplesmente não mostra o dado. Na demo quem preenche é
+  `demo-catalog/specs-curadas.mjs`.
+- **Busca e relacionados ficam no nicho** por `fixedParams` em
+  `content/pages/search.json`. A demo divide a loja 1011 com outros quinze
+  temas. Loja com catálogo próprio pode apagar esse campo.
+- As fases moram em `src/lib/fases.ts` e a faixa da home filtra por
+  `specifications.fase`.
 
 ## Pendências conhecidas
 
-- **`/p/lista-de-presentes` não existe.** O botão de presente do card aponta
-  para ela. É o mesmo defeito que a Raia teve na primeira rodada (seis
-  extra-pages linkadas e inexistentes) — criar a extra-page antes de publicar.
-- **`/p/fases`**, linkada no pitch bar, também não existe ainda.
+- **A lista de presentes é explicação, não recurso.** `/p/lista-de-presentes`
+  descreve o fluxo. Criar e compartilhar lista depende de aplicativo.
 
 ## Rodar
 
